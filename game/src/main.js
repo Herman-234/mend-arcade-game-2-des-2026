@@ -478,7 +478,7 @@ function render() {
   G.floats.forEach((f) => { ctx.globalAlpha = Math.max(0, f.t); ctx.fillStyle = f.color; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'center'; ctx.fillText(f.text, f.x, f.y); });
   ctx.globalAlpha = 1;
   drawHUD();
-  if (G.bannerT > 0 && G.banner) {
+  if (G.state === 'play' && G.bannerT > 0 && G.banner) {
     ctx.fillStyle = 'rgba(5,8,22,0.6)'; ctx.fillRect(0, 250, CONFIG.width, 56);
     ctx.fillStyle = '#ffd166'; ctx.font = 'bold 30px monospace'; ctx.textAlign = 'center';
     ctx.fillText(G.banner, CONFIG.width / 2, 280);
