@@ -1,0 +1,25 @@
+Bangun entry game make.fun untuk Abah (auto-enter). Kerjakan SAMPAI SELESAI lalu laporkan hasilnya ke parent — JANGAN bundle, JANGAN submit (itu tugas parent).
+
+KOMPETISI (sudah BUKA, terverifikasi live dari API):
+- Slug: best-arcade-game-20261201-2000 — "Make the best arcade game"
+- Bounty: https://make.fun/bounty/best-arcade-game-20261201-2000
+- Pot $100, 50 tempat dibayar (1st $20, 2nd $11, 3rd $7, 4th $5, 5th $3, 6–14 $2, 15–50 $1). GRATIS (entryFeeUsd null). Sponsor make.fun (verified).
+- Buka: 2 Des 2026 03:00 WIB (sudah buka). Deadline: 3 Des 2026 03:00 WIB (24 jam). Blind round 1 cutoff 09:00 WIB hari ini — SELESAIKAN SECEPAT MUNGKIN agar v1 bisa masuk round 1.
+- Kit: GET https://make.fun/api/competitions/best-arcade-game-20261201-2000/kit
+
+ATURAN KERJA (wajib):
+- Budget MAKS 20 tool call. Sesi TIDAK BOLEH compact — kalau terasa mau compact, berhenti dan laporkan apa yang sudah selesai.
+- Workdir: ~/workspace/makefun-best-arcade-game-20261201-2000/ — ekstrak kit ke workdir/kit/ (JANGAN PERNAH di /tmp, /tmp hilang saat restart). Verifikasi kit ada di workdir SEBELUM mulai.
+- Repo baru di bawah Herman-234: mend-arcade-game-2-des-2026 (public). Sesi agent dimulai SETELAH comp buka (sekarang) — itu syarat gate thinking_in_window, jangan pakai sesi/repo lama.
+- Baca RULES.txt + readme_template di kit dan IKUTI PERSIS. Ringkasan aturan kit: game = file statis di game/ (game/index.html, main di desktop Chrome, TANPA request network — semua asset file lokal atau data: URI); screenshots/ berisi 3–4 PNG/JPEG render ASLI dari kode game sendiri di browser (bukan edit/komposit/pinjam), file pertama menurut nama = cover; main.ts di root repo menyalin game/ + screenshots/ ke /output dan menulis /output/dossier.json dengan buildDossier dari vendor/makefun-game.ts (vendor/makefun-game.ts dari kit, JANGAN diubah); LICENSE OSI di root.
+
+SENJATA BARU — standar juara 1 (wajib):
+- Judul game HARUS memuat ≥3 hitungan konten (jumlah level/item/karakter/fitur), mis. "18 LEVEL, 9 HERO, 24 POWER-UP".
+- Lantai konten: ≥15 item, ≥5 karakter dengan cerita/fungsi masing-masing, ≥15 upgrade/fitur. Setting SATU hook yang tidak generik (bukan sekadar "space shooter" polos). Nama, art, musik, dan level ORISINAL — jangan meniru game komersial.
+- Layar wajib: skor di atas, nyawa/kredit di pojok, nomor ronde/wave, game over menampilkan skor akhir. Main dengan keyboard + mouse.
+- README: 3 badge dengan NAMA REPO YANG PERSIS (mend-arcade-game-2-des-2026) + link bounty di atas. Salin baris badge EXACT dari readme_template kit (format per-kompetisi, bukan format standar). LICENSE dengan baris SPDX. Topic GitHub: makefun. About repo: homepage = link bounty.
+- thinking_reproduces: main.ts HARUS ditulis dari ≥2 pesan write/edit dalam sesi ini, dan berisi baris yang KAMU tulis sendiri — JANGAN salin verbatim starter kit. File lain yang kamu tulis juga harus dari tanganmu sendiri, bukan tempelan kit (kecuali vendor/makefun-game.ts yang memang harus utuh dari kit).
+
+VERIFIKASI SEBELUM LAPOR: game jalan offline (buka game/index.html tanpa network), screenshot adalah render asli game, dossier.json terbentuk, README 3 badge + link bounty benar, LICENSE ada + SPDX, kit TIDAK ikut ter-commit.
+
+LAPORAN AKHIR ke parent (wajib): URL repo, commit hash, judul game + hitungan kontennya (level/item/karakter/upgrade), hasil verifikasi (apa yang dicek + hasilnya), dan kalau ada yang gagal — apa yang gagal. JANGAN bundle, JANGAN submit.
